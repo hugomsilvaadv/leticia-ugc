@@ -2827,3 +2827,15 @@ body:has(.adminOverlay) > .footer {
 .subscriberList p { font-size: 13px; }
 .subscriberList li > div { min-width: 0; }
 @media (max-width: 600px) { .newsletterEmailRow { flex-direction: column; border: 0; } .subscriberList li { display: block; } .newsletterManagement .button { white-space: normal; } }
+
+/* Portfolio refresh: retain the existing rose, wine and ivory identity. */
+.linktreeServices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; text-align:left; margin-top:32px; }
+.linktreeServices article { padding:24px 20px; background:#fffaf6; border:1px solid #e5cec3; border-radius:12px; }
+.linktreeServices h3 { margin:0 0 10px; line-height:1.25; }
+.linktreeServices p { margin:0; line-height:1.6; }
+.linktreeContact { background:#f2dfd8; color:#57433f; border:1px solid #e5cec3; border-radius:16px; }
+.linktreeContact h2, .linktreeEmail, .linktreeContact nav a { color:#783c3b; }
+.linktreeContact nav a { border:1px solid #cdb2a4; border-radius:24px; padding:12px 20px; }
+.linktreeAvatar { width:156px; height:156px; border:3px solid #e5cec3; }
+.linktreeGallery .portfolioMedia:has(video) { aspect-ratio:9/16; background:#f2dfd8; border-radius:12px; overflow:hidden; }
+@media(max-width:768px) { .linktreeServices { grid-template-columns:1fr; gap:12px; } .linktreeServices article { padding:20px; } .linktreeProfile h1 { font-size:clamp(30px,8vw,56px)!important; } }

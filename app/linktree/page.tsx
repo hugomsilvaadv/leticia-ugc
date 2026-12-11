@@ -1,3 +1,4 @@
+import { isVideoFile } from "@/lib/media";
 import { imageDimensions } from "@/lib/image-validation";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -8,10 +9,10 @@ import { readLinktree } from "@/lib/linktree-store";
 import LinktreeView from "@/components/LinktreeView";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Portfólio UGC | Letícia Leite",
-  description: "Portfólio UGC de Letícia Leite — moda, beleza e lifestyle.",
+  title: "Portfólio UGC | By Leticia Fernanda",
+  description: "Portfólio UGC de Leticia Fernanda — moda, beleza e lifestyle.",
   alternates: { canonical: "/linktree" },
-  openGraph: { url: "/linktree", title: "Portfólio UGC | Letícia Leite" },
+  openGraph: { url: "/linktree", title: "Portfólio UGC | By Leticia Fernanda" },
   robots: { index: true, follow: true },
 };
 export default async function LinktreePage() {
@@ -39,7 +40,11 @@ export default async function LinktreePage() {
           );
           const file = await fs.realpath(path.resolve(root, "." + pathname));
           if (!file.startsWith(root + path.sep)) return url;
-          await imageDimensions(await fs.readFile(file));
+          if (isVideoFile(url)) {
+            if (!(await fs.stat(file)).isFile()) return url;
+          } else {
+            await imageDimensions(await fs.readFile(file));
+          }
           return null;
         } catch {
           return url;

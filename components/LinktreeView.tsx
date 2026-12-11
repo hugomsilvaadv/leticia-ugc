@@ -157,36 +157,13 @@ export default function LinktreeView({
                 <p style={textStyle(config.texts.servicesSubtitle)}>
                   {text("servicesSubtitle")}
                 </p>
-                <div className="linktreePackages">
-                  {config.services
-                    .filter((s) => s.enabled)
-                    .map((s) => (
-                      <article key={s.id}>
-                        <p
-                          className="eyebrow"
-                          style={textStyle(config.texts[s.nameKey])}
-                        >
-                          {text(s.nameKey)}
-                        </p>
-                        <h3 style={textStyle(config.texts[s.highlightKey])}>
-                          {text(s.highlightKey)}
-                        </h3>
-                        <p style={textStyle(config.texts[s.descriptionKey])}>
-                          {text(s.descriptionKey)}
-                        </p>
-                        <p style={textStyle(config.texts[s.priceKey])}>
-                          {text(s.priceKey)}
-                        </p>
-                        <a
-                          className="button"
-                          href={s.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {text("proposalButton")}
-                        </a>
-                      </article>
-                    ))}
+                <div className="linktreeServices">
+                  {config.services.filter(s => s.enabled).map(s => (
+                    <article key={s.id}>
+                      <h3 style={textStyle(config.texts[s.nameKey])}>{text(s.nameKey)}</h3>
+                      <p style={textStyle(config.texts[s.descriptionKey])}>{text(s.descriptionKey)}</p>
+                    </article>
+                  ))}
                 </div>
               </section>
             );

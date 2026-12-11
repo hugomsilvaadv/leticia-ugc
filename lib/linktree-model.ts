@@ -39,6 +39,7 @@ export type LinktreeService = {
   enabled: boolean;
 };
 export type LinktreeConfig = {
+  presentationVersion?: number;
   background: Omit<MediaAsset, "opacity"> & { opacity: number };
   media: Record<string, MediaAsset>;
   texts: Record<string, LinktreeText>;

@@ -9,7 +9,7 @@ const names: Record<string, string> = {
   profile: "Perfil",
   links: "Links",
   portfolio: "Fotos e vídeos",
-  services: "Pacotes e serviços",
+  services: "Serviços",
   contact: "Contato",
 };
 const textNames: Record<string, string> = {
@@ -103,9 +103,9 @@ export default function LinktreeEditor({
       </div>
       <details className="adminCard">
         <summary>Perfil, textos e informações comerciais</summary>
-        {Object.entries(config.texts).map(([key, t]) => (
+        {Object.entries(config.texts).filter(([key]) => !key.endsWith("_empty") && key !== "proposalButton").map(([key, t]) => (
           <label key={key}>
-            {textNames[key] ??
+            {key.startsWith("format_") ? (key.endsWith("_title") ? "Serviço → Nome" : "Serviço → Descrição") : textNames[key] ??
               (key.startsWith("basic")
                 ? "Plano Básico"
                 : key.startsWith("monthly")
@@ -363,20 +363,10 @@ export default function LinktreeEditor({
         </button>
       </section>
       <details className="adminCard">
-        <summary>Linktree → Serviços → Links das propostas</summary>
+        <summary>Linktree → Serviços → Visibilidade</summary>
         {config.services.map((s, i) => (
           <label key={s.id}>
             {config.texts[s.nameKey]?.text}
-            <input
-              value={s.href}
-              onChange={(e) =>
-                patch({
-                  services: config.services.map((service, n) =>
-                    n === i ? { ...service, href: e.target.value } : service,
-                  ),
-                })
-              }
-            />
             <span>
               <input
                 type="checkbox"
@@ -391,7 +381,7 @@ export default function LinktreeEditor({
                   })
                 }
               />{" "}
-              Exibir pacote
+              Exibir serviço
             </span>
           </label>
         ))}

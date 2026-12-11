@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import snapshot from "../content/linktree-upload-ready-2026-10-12.json";
+import { fromLegacyLinktree, validateLinktree, publicLinktree } from "../lib/linktree-model";
+import { upgradeLinktree } from "../lib/linktree-upgrade";
+test("portfolio refresh migrates the CMS without mutating its original config", () => {
+ const previous = fromLegacyLinktree(snapshot);
+ const config = upgradeLinktree(previous);
+ validateLinktree(config);
+ assert.equal(config.texts.heroTitle.text, "By Leticia Fernanda");
+ assert.equal(config.media.profile.url, "/portfolio/leticia-fernanda.jpg");
+ assert.equal(config.videos.filter(v => v.enabled).length, 3);
+ assert.ok(config.videos.filter(v => v.enabled).every(v => v.media.url.endsWith(".mp4")));
+ assert.equal(config.services.length, 9);
+ assert.ok(config.services.every(s => config.texts[s.priceKey].text === ""));
+ assert.equal(config.socials.find(s=>s.id==="instagram")?.href, "https://www.instagram.com/by.leticiafernanda/");
+ assert.equal(previous.texts.heroTitle.text, "Letícia Leite");
+ assert.equal(upgradeLinktree(config), config);
+ assert.ok(!JSON.stringify(publicLinktree(config)).includes("Plano Básico"));
+});
